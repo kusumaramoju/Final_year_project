@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ agent_name }}</title>
+</head>
+<body>
+
+<h2>{{ agent_name }}</h2>
+
+{% if agent_name == "Diagnosis" %}
+    <h3>Primary Diagnosis</h3>
+    <p>
+        {{ agent_output.primary_diagnosis.name }} –
+        {{ agent_output.primary_diagnosis.confidence }}%
+    </p>
+
+    {% if agent_output.differential_diagnosis %}
+        <h4>Differential Diagnoses</h4>
+        <ul>
+        {% for d in agent_output.differential_diagnosis %}
+            <li>{{ d.name }} – {{ d.confidence }}%</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% else %}
+    <pre>{{ agent_output }}</pre>
+{% endif %}
+
+<a href="/">Back</a>
+</body>
+</html>
